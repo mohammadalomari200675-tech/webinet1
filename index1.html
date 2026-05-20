@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebINet</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Tahoma;
+background:#f4f6ff;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(135deg,#3a0ca3,#4361ee,#4cc9f0);
+color:white;
+padding:25px;
+text-align:center;
+}
+
+header h1{
+margin:0;
+}
+
+/* NAV */
+nav{
+display:flex;
+overflow-x:auto;
+background:white;
+padding:10px;
+gap:10px;
+position:sticky;
+top:0;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav button{
+padding:10px 15px;
+border:none;
+border-radius:20px;
+background:#eee;
+cursor:pointer;
+white-space:nowrap;
+}
+
+nav button:hover{
+background:#4361ee;
+color:white;
+}
+
+/* PRODUCTS */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+.card h3{
+padding:10px;
+}
+
+.price{
+color:green;
+padding:0 10px 10px;
+font-weight:bold;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+width:90%;
+max-width:450px;
+display:none;
+padding:15px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.popup img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.close{
+color:red;
+font-size:22px;
+cursor:pointer;
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:10px;
+border:none;
+margin-top:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.cart{
+background:#3a0ca3;
+color:white;
+}
+
+.fav{
+background:#ff4d6d;
+color:white;
+}
+
+/* FOOTER */
+footer{
+background:#1b1b2f;
+color:white;
+padding:20px;
+margin-top:20px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>WebINet 🛍️</h1>
+<p>متجر الأجهزة الإلكترونية</p>
+</header>
+
+<nav>
+<button onclick="filter('all')">الكل</button>
+<button onclick="filter('phones')">هواتف</button>
+<button onclick="filter('laptops')">حواسيب</button>
+<button onclick="filter('tablets')">لوحية</button>
+<button onclick="filter('electric')">كهربائية</button>
+<button onclick="filter('education')">تعليمية</button>
+<button onclick="filter('accessories')">إكسسوارات</button>
+</nav>
+
+<div class="products" id="products"></div>
+
+<div class="popup" id="popup">
+
+<div class="close" onclick="closePopup()">✖ إغلاق</div>
+
+<img id="img">
+<h3 id="name"></h3>
+<p id="price"></p>
+
+<p>⭐⭐⭐⭐⭐ تقييم عالي من العملاء</p>
+<p>👍 منتج ممتاز وجودة قوية</p>
+
+<button class="btn cart">🛒 إضافة للسلة</button>
+<button class="btn fav">❤️ مفضلة</button>
+
+</div>
+
+<footer>
+<p>📞 0779524633</p>
+<p>📧 taqwasurman@gmail.com</p>
+<p>📍 عمان - الأردن</p>
+</footer>
+
+<script>
+
+let current="all";
+
+let products=[
+
+{
+name:"iPhone 15 Pro",
+cat:"phones",
+price:"750 JD",
+img:"https://images.unsplash.com/photo-1696446702576-6f7f6f8a0d5e"
+},
+
+{
+name:"Samsung Galaxy S24",
+cat:"phones",
+price:"650 JD",
+img:"https://images.unsplash.com/photo-1706891411435-6a0c3c9c2c2d"
+},
+
+{
+name:"MacBook Air M2",
+cat:"laptops",
+price:"1000 JD",
+img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8"
+},
+
+{
+name:"HP Laptop",
+cat:"laptops",
+price:"850 JD",
+img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+},
+
+{
+name:"iPad Pro",
+cat:"tablets",
+price:"450 JD",
+img:"https://images.unsplash.com/photo-1585790050230-5dd28404ccb9"
+},
+
+{
+name:"Samsung Tablet",
+cat:"tablets",
+price:"350 JD",
+img:"https://images.unsplash.com/photo-1585792180666-f7347c490ee2"
+},
+
+{
+name:"Smart TV",
+cat:"electric",
+price:"600 JD",
+img:"https://images.unsplash.com/photo-1593784991095-a205069470b6"
+},
+
+{
+name:"Washing Machine",
+cat:"electric",
+price:"500 JD",
+img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1"
+},
+
+{
+name:"Educational Robot",
+cat:"education",
+price:"350 JD",
+img:"https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf"
+},
+
+{
+name:"Learning Tablet",
+cat:"education",
+price:"220 JD",
+img:"https://images.unsplash.com/photo-1509062522246-3755977927d7"
+},
+
+{
+name:"AirPods Pro",
+cat:"accessories",
+price:"50 JD",
+img:"https://images.unsplash.com/photo-1585386959984-a41552231693"
+},
+
+{
+name:"Fast Charger",
+cat:"accessories",
+price:"25 JD",
+img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0"
+}
+
+];
+
+function show(){
+
+let box=document.getElementById("products");
+box.innerHTML="";
+
+products.filter(p=>current=="all"||p.cat==current)
+.forEach((p,i)=>{
+
+box.innerHTML+=`
+<div class="card" onclick="openProduct(${i})">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p class="price">${p.price}</p>
+</div>
+`;
+
+});
+
+}
+
+function filter(c){
+current=c;
+show();
+}
+
+function openProduct(i){
+let p=products[i];
+
+document.getElementById("popup").style.display="block";
+document.getElementById("img").src=p.img;
+document.getElementById("name").innerText=p.name;
+document.getElementById("price").innerText=p.price;
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+show();
+
+</script>
+
+</body>
+</html>
